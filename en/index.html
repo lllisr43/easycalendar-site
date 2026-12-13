@@ -1,28 +1,74 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Easy Calendar · 이지캘린더</title>
-<meta name="description" content="A light calendar app and widget that syncs with Google Calendar. iPhone, Mac, Android and Windows.">
+<title>Easy Calendar — the calendar you type into, right from the widget</title>
+<meta name="description" content="Type an event in one line from the widget and it syncs to Google Calendar on every device. iPhone, Mac, Android and Windows.">
+<meta property="og:title" content="Easy Calendar — the calendar you type into, right from the widget"><meta property="og:description" content="Type an event in one line from the widget and it syncs to Google Calendar on every device. iPhone, Mac, Android and Windows."><meta property="og:type" content="website">
+<meta property="og:image" content="https://easycalendar.kr/img/icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../home.css">
 </head><body>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="../img/icon.png" alt="">Easy Calendar</a><nav><a href="index.html" style="color:var(--ink);font-weight:600">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a><a href="../index.html">한국어</a></nav></div></header>
-<main class="wrap">
-<section class="hero"><img src="../img/icon.png" alt="Easy Calendar icon">
-<h1>Easy Calendar</h1><p>Write events right from the widget. They're saved straight to your Google Calendar.</p>
-<div class="stores"><span class="badge">App Store: coming soon</span><span class="badge">Google Play: coming soon</span><a class="badge on" href="#windows">Get it for Windows</a></div></section>
-<div class="grid">
-<div class="card"><h3>Add events from the widget</h3><p>Tap a day on the home screen widget to add or edit an event on a screen that looks just like it.</p></div>
-<div class="card"><h3>Google Calendar sync</h3><p>Sign in with Google and your events are saved to your own Google Calendar, so they show up everywhere you use it.</p></div>
-<div class="card"><h3>One calendar everywhere</h3><p>The same design on iPhone and iPad, Mac, Android and the Windows desktop.</p></div>
-<div class="card"><h3>Lunar dates, holidays, themes</h3><p>Shows Korean lunar dates and public holidays, with white, dark, warm and other color themes.</p></div>
-</div>
-<h2 id="windows">Download for Windows</h2>
-<div class="card"><p style="color:var(--ink)">A single program you run with a double-click, no installer. It sits on your desktop as a clear calendar widget.</p>
-<p style="margin-top:12px"><a class="badge on" href="https://github.com/lllisr43/easycalendar-site/releases/latest/download/EasyCalendar-Windows.exe">Download Easy Calendar for Windows (.exe)</a></p>
-<p class="note" style="margin-top:12px">If "Windows protected your PC" appears on first launch, choose "More info" and then "Run anyway". It appears because the program isn't code-signed yet.<br>Windows 10 and 11 (64-bit)</p></div>
-<h2>Privacy</h2>
-<p>Easy Calendar has no developer server. Your events are stored only on your device and in your own Google Calendar. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<header class="top"><div class="c"><a class="logo" href="index.html"><img src="../img/icon.png" alt="">Easy Calendar</a>
+<nav><a class="hide-m" href="#how">How it works</a><a class="hide-m" href="#features">Features</a><a class="hide-m" href="#themes">Themes</a><a href="../index.html">한국어</a><a class="cta-s" href="#download">Get it</a></nav></div></header>
 
-</main>
-<footer><div class="wrap"><div><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></div><p>Operated by Transurfing (트랜서핑) · Contact: <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a></p><p>© 2026 Transurfing</p></div></footer>
+<section class="hero"><div class="c">
+<span class="pill reveal in"><i></i>Works with Google Calendar · Free</span>
+<h1 class="reveal in">The calendar you fill in<br><em>one line</em> at a time</h1>
+<p class="lead reveal in">No opening apps, swiping screens or filling forms. Type one line into the widget, and it lands in Google Calendar and shows up on every device.</p>
+<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/latest/download/EasyCalendar-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get it for Windows</a><span class="btn ghost">App Store <span class="soon">Coming soon</span></span><span class="btn ghost">Google Play <span class="soon">Coming soon</span></span></div>
+</div>
+<div class="scene" aria-hidden="true">
+  <div class="toast" id="hero-toast"><i></i>Saved to Google Calendar · on all devices</div>
+  <div class="mac" data-sync><div class="lid"><div class="screen">
+    <div class="menubar"><b></b><b>Finder</b><span>File</span><span>Edit</span><span>View</span><b>9:41</b></div>
+    <div class="desk-note"><b>Today</b>· Design review<br>· Send the quote<br>· Gym at 6</div>
+    <div class="desk-w" data-widget data-chips="1"></div>
+    <div class="dock"><i style="background:linear-gradient(135deg,#FFB86B,#FF7A59)"></i><i style="background:linear-gradient(135deg,#6EE7B7,#10B981)"></i><i style="background:linear-gradient(135deg,#93C5FD,#3B82F6)"></i><i style="background:linear-gradient(135deg,#FDE68A,#F59E0B)"></i><i style="background:linear-gradient(135deg,#C4B5FD,#8B5CF6)"></i><i style="background:linear-gradient(135deg,#FBCFE8,#EC4899)"></i><i style="background:linear-gradient(135deg,#E5E7EB,#9CA3AF)"></i><i style="background:linear-gradient(135deg,#FFB86B,#FF7A59)"></i></div>
+  </div></div><div class="base"></div></div>
+  <div class="phone" id="hero-phone"><div class="scr"><span class="island"></span>
+    <div class="status"><span>9:41</span><span>●●●</span></div>
+    <div class="ph-w" data-widget data-input data-chips="1"></div>
+    <div class="apps"><i style="background:linear-gradient(135deg,#FFB86B,#FF7A59)"></i><i style="background:linear-gradient(135deg,#6EE7B7,#10B981)"></i><i style="background:linear-gradient(135deg,#93C5FD,#3B82F6)"></i><i style="background:linear-gradient(135deg,#FDE68A,#F59E0B)"></i><i style="background:linear-gradient(135deg,#C4B5FD,#8B5CF6)"></i><i class="ec"></i><i style="background:linear-gradient(135deg,#E5E7EB,#9CA3AF)"></i><i style="background:linear-gradient(135deg,#FFB86B,#FF7A59)"></i></div>
+    <div class="dockp"><i style="background:linear-gradient(135deg,#93C5FD,#3B82F6)"></i><i style="background:linear-gradient(135deg,#6EE7B7,#10B981)"></i><i style="background:linear-gradient(135deg,#C4B5FD,#8B5CF6)"></i><i style="background:linear-gradient(135deg,#FFB86B,#FF7A59)"></i></div>
+  </div></div>
+  <div class="win-mini" data-sync><div class="monitor"><div class="scr"><div class="wdg" data-widget data-chips="1"></div><div class="taskbar"><i style="background:linear-gradient(135deg,#E5E7EB,#9CA3AF)"></i><i style="background:linear-gradient(135deg,#93C5FD,#3B82F6)"></i><i style="background:linear-gradient(135deg,#FDE68A,#F59E0B)"></i><i style="background:linear-gradient(135deg,#6EE7B7,#10B981)"></i><i style="background:linear-gradient(135deg,#C4B5FD,#8B5CF6)"></i></div></div></div><div class="stand"></div></div>
+  <span class="sync-dot a"></span><span class="sync-dot b"></span>
+</div>
+<div class="c"><div class="plats"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>iPhone</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></svg>iPad</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18.5h18"/></svg>Mac</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="18" r=".8" fill="currentColor"/></svg>Android</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>Windows</span></div></div>
+</section>
+
+<section class="s" id="how"><div class="c center">
+<div class="eyebrow reveal">How it works</div><h2 class="big reveal">Three taps and done</h2><p class="sub reveal">No more jumping between three apps to add one event.</p>
+<div class="steps" style="text-align:left"><div class="step reveal d1"><div class="num">01</div><h3>Tap a day</h3><p>Tap any day on the widget or calendar.</p><div class="mini"><div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="finger"></span></div></div><div class="step reveal d2"><div class="num">02</div><h3>Type one line</h3><p>Write it the way you'd say it, like ‘Meeting tomorrow 3pm’.</p><div class="mini"><div class="typebar"><span style="--n:20;--w:11.2em">Meeting tomorrow 3pm</span><b></b></div></div></div><div class="step reveal d3"><div class="num">03</div><h3>Everywhere at once</h3><p>It appears on your phone, Mac, PC and Google Calendar.</p><div class="mini"><div class="devs"><div class="dev"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>iPhone</div><div class="dev"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18.5h18"/></svg></div>Mac</div><div class="dev"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg></div>Windows</div><div class="dev"><div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div>Google</div></div></div></div></div>
+</div></section>
+
+<section id="features"><div class="c">
+<div class="feat"><div class="txt reveal"><div class="eyebrow">One-line entry</div><h2 class="big">Write it down<br>the moment you think of it</h2><p class="sub">A sheet in the same design slides up. You never leave for another app, so you never lose your train of thought.</p><ul><li>Tap a day on the widget and it opens right there</li><li>Reads the date and time from your sentence</li><li>Tap an event again to edit or delete it</li></ul></div>
+<div class="stage g1 reveal d1"><div class="appscr"><div class="in"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="grid-area" data-widget data-theme="white" data-chips="1"></div>
+<div class="sheet"><div class="grab"></div><h4>Monday, December 14</h4><div class="field">Meeting tomorrow 3pm<b></b></div><div class="row"><i></i>Meeting<span>3:00</span></div><div class="row"><i></i>Gym<span>6:00</span></div><div class="row"><i></i>Wrap up report<span>All day</span></div></div></div></div></div></div>
+
+<div class="feat flip"><div class="txt reveal"><div class="eyebrow">Google Calendar sync</div><h2 class="big">The calendar you already use,<br>only faster</h2><p class="sub">No new account and no new server. Events are saved to your own Google Calendar, and changes made there show up on the widget too.</p><ul><li>Just sign in with Google</li><li>Keeps the colors of all your calendars</li><li>One refresh button whenever you want the latest</li></ul></div>
+<div class="stage g2 reveal d1"><div class="syncbox"><div class="card2" data-widget data-theme="white" data-chips="1"></div><div class="arrows"><svg class="r" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h34M32 3l6 5-6 5"/></svg><svg class="l" viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 16H6M12 11l-6 5 6 5"/></svg></div><div class="gcal"><h5><i></i>Google Calendar</h5><div class="ev">Team sync<small>Today · 10am</small></div><div class="ev new">3pm Meeting<small>Tomorrow · 3pm · just added</small></div></div></div></div></div>
+
+<div class="feat"><div class="txt reveal"><div class="eyebrow">Widgets everywhere</div><h2 class="big">On your desk<br>and in your pocket</h2><p class="sub">A clear calendar floats on your Windows desktop, and the same calendar lives on your Mac desktop and iPhone home screen.</p><ul><li>Windows: a desktop widget, no installer</li><li>Mac: desktop widget and menu bar</li><li>iPhone and Android: a large home screen widget</li></ul></div>
+<div class="stage g3 reveal d1"><div style="width:100%;max-width:560px"><div class="monitor"><div class="scr"><div class="wdg" data-widget data-chips="1"></div><div class="taskbar"><i style="background:linear-gradient(135deg,#E5E7EB,#9CA3AF)"></i><i style="background:linear-gradient(135deg,#93C5FD,#3B82F6)"></i><i style="background:linear-gradient(135deg,#FDE68A,#F59E0B)"></i><i style="background:linear-gradient(135deg,#6EE7B7,#10B981)"></i><i style="background:linear-gradient(135deg,#C4B5FD,#8B5CF6)"></i></div></div></div><div class="stand"></div></div></div></div>
+</div></section>
+
+<section class="s" id="themes"><div class="c center">
+<div class="eyebrow reveal">Themes</div><h2 class="big reveal">Colors that suit your desk</h2><p class="sub reveal">White, Dark, Warm, Sage, Lavender and Midnight. The app and widgets change together.</p>
+<div class="themes" style="text-align:left"><div id="theme-stage" class="reveal"><div id="theme-big" data-theme="white"></div></div><div id="theme-picker" class="reveal d1"><button type="button" data-t="white" aria-pressed="false"><i></i>White</button><button type="button" data-t="dark" aria-pressed="false"><i></i>Dark</button><button type="button" data-t="warm" aria-pressed="false"><i></i>Warm</button><button type="button" data-t="sage" aria-pressed="false"><i></i>Sage</button><button type="button" data-t="lavender" aria-pressed="false"><i></i>Lavender</button><button type="button" data-t="midnight" aria-pressed="false"><i></i>Midnight</button></div></div>
+</div></section>
+
+<section id="download"><div class="c"><div class="dl reveal">
+<h2 class="big">Start light, today</h2><p class="sub">The Windows version is ready to download now. The iPhone, Mac and Android apps are being prepared for store review.</p>
+<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/latest/download/EasyCalendar-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get it for Windows</a><span class="btn ghost">App Store <span class="soon">Coming soon</span></span><span class="btn ghost">Google Play <span class="soon">Coming soon</span></span></div>
+<p class="note">If “Windows protected your PC” appears on first launch, choose “More info” and then “Run anyway”. Windows 10 and 11 (64-bit)</p></div>
+<div class="privacy reveal"><span>Easy Calendar has no developer server. Your events stay on your device and in your own Google Calendar.</span><a href="privacy.html">Read the Privacy Policy</a></div>
+</div></section>
+
+<footer class="f"><div class="c"><div>Operated by Transurfing (트랜서핑) · Contact: <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a><br>© 2026 Transurfing</div>
+<nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer>
+<script src="../home.js" defer></script>
 </body></html>
