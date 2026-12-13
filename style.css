@@ -1,0 +1,26 @@
+:root{--ink:#191F28;--sub:#6B7684;--line:#E5E8EB;--page:#F9FAFB;--card:#fff;--blue:#3182F6;--red:#F04452}
+@media (prefers-color-scheme:dark){:root{--ink:#E5E8EB;--sub:#8B95A1;--line:#333D4B;--page:#0F0F12;--card:#17171C;--blue:#4D94F8;--red:#FF6B76}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.7;word-break:keep-all}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--card)}
+header .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink)}.brand img{width:28px;height:28px;border-radius:7px}
+nav{margin-left:auto;display:flex;gap:16px;font-size:14px}nav a{color:var(--sub)}
+.hero{text-align:center;padding:56px 0 36px}.hero img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.hero h1{font-size:32px;margin:18px 0 6px}.hero p{color:var(--sub);font-size:17px;margin:0}
+.stores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.badge{display:inline-block;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:14px}
+.badge.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0 36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--sub);font-size:14px}
+h2{font-size:20px;margin:36px 0 12px}
+.doc h1{font-size:26px;margin:40px 0 4px}.doc .meta{color:var(--sub);font-size:14px}
+.doc h2{font-size:17px;margin:28px 0 8px}.doc p,.doc li{font-size:15px}
+.doc table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.doc td,.doc th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.todo{background:#FFF3BF;color:#5C3C00;padding:0 4px;border-radius:4px;font-weight:600}
+.note{font-size:13px;color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0 40px;font-size:13px;color:var(--sub)}
+footer a{color:var(--sub);margin-right:14px}
