@@ -180,6 +180,7 @@ footer.f nav{display:flex;gap:18px}footer.f a:hover{color:var(--ink)}
 .wg-add::before,.wg-add::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:2px;margin:-1px 0 0 -23%;background:#fff;border-radius:1px}
 .wg-add::after{transform:rotate(90deg)}
 .wg-re::before{content:"";position:absolute;inset:28%;border:2px solid var(--sub);border-right-color:transparent;border-radius:50%}
+.wg-re::after{content:"";position:absolute;right:20%;top:24%;width:0;height:0;border-left:.32em solid transparent;border-right:.32em solid transparent;border-top:.36em solid var(--sub);transform:rotate(-20deg)}
 .wg-input{display:flex;align-items:center;margin:0 4px 6px;height:2.8em;border-radius:9px;background:var(--chip);padding:0 9px;font-size:1.1em;font-weight:600;color:var(--ink);transition:box-shadow .2s}
 .wg-input.on{box-shadow:0 0 0 2px var(--blue)}
 .wg-ph{color:var(--sub);font-weight:500}
