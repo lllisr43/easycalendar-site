@@ -8,7 +8,38 @@
 <link rel="icon" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../home.css">
-</head><body>
+<style>html{scroll-padding-top:82px}
+.hero{padding:72px 0 92px;background:linear-gradient(165deg,transparent 42%,#518aff14)}
+.eyebrow{font-size:13px;letter-spacing:.14em;font-weight:800;color:#2766dd;margin-bottom:20px}
+.hero h1{font-size:clamp(46px,5.3vw,73px);line-height:1.16;letter-spacing:-.06em}
+.hero em{color:#2565e5;font-style:normal}
+.hero .lead{font-size:18px;max-width:24em;word-break:keep-all}
+.hero .free-line{font-size:14px;color:var(--sub)}
+.btn.primary,.top .cta-s{background:#225cdb}
+.btn.other{border:1px solid #8699bf70;background:var(--card);color:var(--ink)}
+.btn:hover,.choices a:hover{box-shadow:0 6px 20px #1b58b923;transform:translateY(-2px)}
+.desk-wall{padding:50px 28px 18px;background:radial-gradient(ellipse at 93% 115%,#122358 30%,transparent 30.5%),radial-gradient(ellipse at 90% 106%,#4668ba 40%,transparent 40.5%),radial-gradient(ellipse at 6% 145%,#1d4ba2 48%,transparent 48.6%),linear-gradient(153deg,#91caff,#b2c9ff 34%,#ffe5c3 69%,#f5aa8f)}
+.desk-wall::after{display:none}
+.menuline{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:7px 24px;font-size:12px;color:#122358;background:#ffffff66}
+.story{background:var(--bg2);padding:76px 0;margin:0 0 80px}
+.story .c{max-width:810px}
+.story p{font-size:19px;line-height:1.9;color:var(--sub)}
+.dl .eyebrow{color:#93bbff}
+.dl .note{color:#d1daea}
+.dl .btn.other{background:transparent;color:white}
+details{margin-top:22px;padding-top:20px;border-top:1px solid #ffffff35;color:#dde8ff;max-width:750px}
+summary{cursor:pointer;font-weight:700}
+#digest,output{display:block;overflow-wrap:anywhere;margin:16px 0;color:#abd0ff}
+#verify{max-width:100%}
+#join{padding-top:65px;padding-bottom:85px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0 20px}
+.choices a{display:grid;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--ink)}
+.choices b{font-size:25px}.choices small,.help{color:var(--sub);font-size:15px}.choices strong{margin-top:26px;color:#235bce}.help a{text-decoration:underline}
+@media(prefers-color-scheme:dark){.eyebrow,.hero em,.choices strong{color:#90baff}}
+@media(max-width:760px){.choices{grid-template-columns:1fr}.hero{padding:40px 0}.hero h1{font-size:clamp(38px,10vw,53px)}.hero .lead{font-size:16px}.btn{padding:0 14px;font-size:15px}.choices a{padding:18px}.choices strong{margin-top:10px}.story{padding:48px 0}.story p{font-size:17px}.hero-grid{grid-template-columns:minmax(0,1fr)}.desk-wall{padding:44px 10px 6px}.hero .free-line{font-size:12px}}
+@media(max-width:390px){.c{padding-left:13px;padding-right:13px}.themes,.relay-stage,.split,.hero-vis{min-width:0}.dw{max-width:100%}.top nav{gap:9px}.top .logo{font-size:15px}}
+@media(max-width:370px){.phone-home .phone{zoom:.84}.desk-wall{padding-inline:6px;grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="c"><a class="logo" href="index.html"><img src="../img/icon.png" alt="" width="30" height="30">Easy Calendar</a>
 <nav aria-label="Menu"><a class="hide-m" href="#sync">Sync</a><a class="hide-m" href="#widgets">Widgets</a><a class="hide-m" href="#themes">Themes</a><a class="hide-m" href="#free">Free</a><a href="../index.html" lang="ko">한국어</a><a class="cta-s" href="#download">Get it</a></nav></div></header>
@@ -16,13 +47,14 @@
 <main id="main">
 <section class="hero"><div class="c hero-grid">
 <div class="hero-txt">
-<h1>A calendar on your desktop,<br>filled in one line</h1>
-<p class="lead">Your schedule stays in view in a widget, no app to open. Type one line like “Dentist 30th 3pm” and it is saved, then shows up the same on phone, Mac and PC.</p>
-<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/latest/download/EasyCalendar-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get it for Windows</a><span class="btn ghost">App Store <span class="soon">Coming soon</span></span><span class="btn ghost">Google Play <span class="soon">Coming soon</span></span></div>
-<p class="free-line">No ads · Every feature free · Works with Google Calendar</p>
+<div class="eyebrow">EASY CALENDAR</div>
+<h1>Your calendar.<br><em>In plain sight.</em></h1>
+<p class="lead">See your day without opening an app. Type “Run tomorrow 7am” to save it to Google Calendar.</p>
+<div class="ctas"><a class="btn primary" href="#download">Get for Windows ↓</a><a href="#join" class="btn other">Mac · iPhone · Android</a></div>
+<p class="free-line">Free features · No ads · Google Calendar sync</p>
 </div>
 <div class="hero-vis" aria-hidden="true">
-  <div class="desk-wall"><div class="dw" id="hero-desk" data-desk data-input data-scale="0.82"></div></div>
+  <div class="desk-wall"><div class="menuline"><b>●　Easy Calendar</b><span>▰　 09:41</span></div><div class="dw" id="hero-desk" data-desk data-input data-scale="0.82"></div></div>
 </div>
 </div></section>
 
@@ -79,15 +111,39 @@
 <dl class="facts"><div><dt>Ads</dt><dd>None</dd></div><div><dt>Paid features</dt><dd>None</dd></div><div><dt>Where events live</dt><dd>Your Google Calendar</dd></div></dl></div>
 </div></section>
 
-<section id="download"><div class="c"><div class="dl">
-<h2>Get it now</h2><p class="sub">The Windows version is available today. iPhone, Mac and Android apps are being prepared for the stores.</p>
-<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/latest/download/EasyCalendar-Windows.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Get it for Windows</a><span class="btn ghost">App Store <span class="soon">Coming soon</span></span><span class="btn ghost">Google Play <span class="soon">Coming soon</span></span></div>
-<p class="note">If your browser says the file “isn’t commonly downloaded”, choose “…” → “Keep”. If “Windows protected your PC” appears on first run, choose “More info” → “Run anyway”. Windows 10 and 11 (64-bit).</p></div>
-<p class="privacy">Easy Calendar has no developer server. Your events are stored only on your devices and in your Google Calendar. <a href="privacy.html">Read the privacy policy</a></p>
+<section class="story"><div class="c"><div class="eyebrow">WHY EASY CALENDAR</div>
+<h2>Why hide a calendar?</h2>
+<p>I kept opening a browser and hunting for a tab just to check one appointment. I wanted a calendar as easy to glance at as the one on my wall. So I put one on my desktop.</p></div></section><section id="download"><div class="c"><div class="dl">
+<div class="eyebrow">WINDOWS 10 / 11　·　64-BIT</div><h2>Get started on Windows</h2>
+<p class="sub">EasyCalendar-Windows.exe　·　v2　·　44.2 MB<br>File updated Dec 18, 2026 · Unsigned</p>
+<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/download/v2/EasyCalendar-Windows.exe">Download for Windows ↓</a>
+<a class="btn other" href="https://github.com/lllisr43/easycalendar-site/releases/tag/v2">GitHub release ↗</a></div>
+<p class="note">Windows may not recognize the publisher. If you see a warning, stop and check the source before running the file.</p>
+<details><summary>Compare your file with this release</summary>
+<p>Select your file to calculate SHA-256 locally. Nothing is uploaded or executed. A match does not guarantee safety or verify the publisher.</p>
+<code id="digest">946553768628f8260b9de726b476e36495006ea2decf863a3c79a0539c9c6211</code>
+<label>Choose file <input id="verify" type="file" accept=".exe"></label><output aria-live="polite" id="match"></output>
+</details></div><p class="privacy">Easy Calendar has no developer server. Your events are stored only on your devices and in your Google Calendar. <a href="privacy.html">Read the privacy policy</a></p>
 </div></section>
-</main>
+<section id="join" class="c"><h2>Get updates for your device</h2>
+<p class="sub">Choose a device to draft an email. Send it to complete your request.</p>
+<div class="choices"><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20Android%20test%20request&amp;body=Hello%21%20Android%20testing%20instructions%2C%20please."><b>Android</b><small>Closed testing</small><strong>Ask to join ↗</strong></a><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20iPhone%20launch%20notification&amp;body=Please%20email%20me%20once%20when%20Easy%20Calendar%20launches%20on%20iPhone."><b>iPhone</b><small>In review</small><strong>Request launch email ↗</strong></a><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20Mac%20launch%20notification&amp;body=Please%20email%20me%20once%20when%20Easy%20Calendar%20launches%20on%20Mac."><b>Mac</b><small>Coming soon</small><strong>Request launch email ↗</strong></a></div><p class="help">No mail app? Email your device name and request, or cancel by email. <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a></p></section></main>
 
 <footer class="f"><div class="c"><div>Operated by Transurfing (트랜서핑) · Contact: <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a><br>© 2026 Transurfing</div>
 <nav aria-label="Policies"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer>
 <script src="../home.js" defer></script>
-</body></html>
+<script>(()=>{
+const el=document.querySelector('#verify'),out=document.querySelector('#match'),en=document.documentElement.lang.startsWith('en');
+el.onchange=async()=>{
+ const file=el.files[0];out.textContent='';if(!file)return;
+ if(file.size!==44235309){out.textContent=en?'Size mismatch. Do not run.':'파일 크기가 달라요. 실행하지 마세요.';return}
+ out.textContent=en?'Checking…':'확인 중…';el.disabled=true;
+ try{
+ const bytes=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+ const ok=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')===document.getElementById('digest').textContent;
+ out.textContent=ok?(en?'Matches v2.':'v2 배포 파일과 일치해요.'):(en?'Mismatch. Do not run.':'일치하지 않아요. 실행하지 마세요.');
+ }catch{out.textContent=en?'Cannot verify. Try a current browser over HTTPS.':'확인할 수 없어요. 최신 브라우저의 HTTPS 페이지에서 시도해 주세요.'}
+ finally{el.disabled=false}
+}
+})();
+</script></body></html>
