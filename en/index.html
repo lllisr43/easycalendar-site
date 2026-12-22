@@ -39,6 +39,17 @@ summary{cursor:pointer;font-weight:700}
 @media(max-width:760px){.choices{grid-template-columns:1fr}.hero{padding:40px 0}.hero h1{font-size:clamp(38px,10vw,53px)}.hero .lead{font-size:16px}.btn{padding:0 14px;font-size:15px}.choices a{padding:18px}.choices strong{margin-top:10px}.story{padding:48px 0}.story p{font-size:17px}.hero-grid{grid-template-columns:minmax(0,1fr)}.desk-wall{padding:44px 10px 6px}.hero .free-line{font-size:12px}}
 @media(max-width:390px){.c{padding-left:13px;padding-right:13px}.themes,.relay-stage,.split,.hero-vis{min-width:0}.dw{max-width:100%}.top nav{gap:9px}.top .logo{font-size:15px}}
 @media(max-width:370px){.phone-home .phone{zoom:.84}.desk-wall{padding-inline:6px;grid-template-columns:minmax(0,1fr)}}
+#request{box-sizing:border-box;width:min(480px,94vw);max-height:90dvh;background:var(--card);color:var(--ink);padding:clamp(16px,4vw,30px);border:1px solid var(--line);border-radius:22px;text-align:left}
+#request::backdrop{background:#0c183c88}
+#request h3{font-size:21px;margin:0 0 10px;line-height:1.4;padding-right:38px}
+#request p{font-size:15px;line-height:1.55;color:var(--sub)}
+#request button,#request a{cursor:pointer;padding:9px 13px;border-radius:10px;background:var(--bg2);color:var(--ink);border:none;font:inherit;font-size:14px;font-weight:600}
+#request #gmail{background:#225cdb;color:white}
+#request #closeDraft{position:absolute;top:15px;right:15px;font-size:20px;line-height:1}
+#request label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub);margin-top:8px}
+#request input,#request textarea{display:block;box-sizing:border-box;width:100%;color:var(--ink);font:inherit;font-size:16px;line-height:1.45;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:9px;margin-top:4px;resize:none}
+#request .actions{display:flex;gap:8px;flex-wrap:wrap}
+#request output{color:var(--sub);font-size:14px;margin:8px 0 0}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="c"><a class="logo" href="index.html"><img src="../img/icon.png" alt="" width="30" height="30">Easy Calendar</a>
@@ -126,8 +137,40 @@ summary{cursor:pointer;font-weight:700}
 </details></div><p class="privacy">Easy Calendar has no developer server. Your events are stored only on your devices and in your Google Calendar. <a href="privacy.html">Read the privacy policy</a></p>
 </div></section>
 <section id="join" class="c"><h2>Get updates for your device</h2>
-<p class="sub">Choose a device to draft an email. Send it to complete your request.</p>
-<div class="choices"><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20Android%20test%20request&amp;body=Hello%21%20Android%20testing%20instructions%2C%20please."><b>Android</b><small>Closed testing</small><strong>Ask to join ↗</strong></a><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20iPhone%20launch%20notification&amp;body=Please%20email%20me%20once%20when%20Easy%20Calendar%20launches%20on%20iPhone."><b>iPhone</b><small>In review</small><strong>Request launch email ↗</strong></a><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20Mac%20launch%20notification&amp;body=Please%20email%20me%20once%20when%20Easy%20Calendar%20launches%20on%20Mac."><b>Mac</b><small>Coming soon</small><strong>Request launch email ↗</strong></a></div><p class="help">No mail app? Email your device name and request, or cancel by email. <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a></p></section></main>
+<p class="sub">Select your device to preview the request and choose how to email it.</p>
+<div class="choices"><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20Android%20test%20request&amp;body=Hello%21%20Android%20testing%20instructions%2C%20please."><b>Android</b><small>Closed testing</small><strong>Ask to join ↗</strong></a><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20iPhone%20launch%20notification&amp;body=Please%20email%20me%20once%20when%20Easy%20Calendar%20launches%20on%20iPhone."><b>iPhone</b><small>In review</small><strong>Request launch email ↗</strong></a><a href="mailto:easycalendar.help@gmail.com?subject=%5BEasy%20Calendar%5D%20Mac%20launch%20notification&amp;body=Please%20email%20me%20once%20when%20Easy%20Calendar%20launches%20on%20Mac."><b>Mac</b><small>Coming soon</small><strong>Request launch email ↗</strong></a></div><p class="help">No mail app? Email your device name and request, or cancel by email. <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a></p></section><dialog id="request" aria-labelledby="draftTitle" aria-describedby="draftHint">
+<button id="closeDraft" aria-label="Close">×</button>
+<h3 id="draftTitle"></h3>
+<p id="draftHint">This is a draft. Press Send in your email app to submit your request.</p>
+<div class="actions"><a id="gmail" target="_blank" rel="noopener noreferrer">Open Gmail ↗</a><a id="nativeMail">Open mail app</a></div>
+<p>Or copy the details below into your preferred email service.</p><label for="recipient">To<button type="button" data-copy="recipient" aria-label="To copy">Copy</button></label><input readonly id="recipient"><label for="subject">Subject<button type="button" data-copy="subject" aria-label="Subject copy">Copy</button></label><textarea readonly rows="2" id="subject"></textarea><label for="body">Message<button type="button" data-copy="body" aria-label="Message copy">Copy</button></label><textarea readonly rows="3" id="body"></textarea><output aria-live="polite" id="copyState"></output></dialog>
+<script>
+(()=>{
+ const d=document.getElementById('request'), get=id=>d.querySelector('#'+id), en=document.documentElement.lang.startsWith('en');
+ if(!d.showModal)return;
+ for(const link of document.querySelectorAll('#join .choices a')){
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click',e=>{
+   e.preventDefault();
+   const url=new URL(link.href),to=url.pathname,su=url.searchParams.get('subject'),body=url.searchParams.get('body');
+   get('recipient').value=to; get('subject').value=su; get('body').value=body;
+   get('draftTitle').textContent=su.replace('[Easy Calendar] ','');
+   get('nativeMail').href=link.href;
+   get('gmail').href='https://mail.google.com/mail/?'+new URLSearchParams({view:'cm',fs:'1',to,su,body});
+   get('copyState').textContent='';
+   d.showModal();d.scrollTop=0;
+  });
+ }
+ get('closeDraft').onclick=()=>d.close();
+ for(const btn of d.querySelectorAll('[data-copy]')){
+  btn.onclick=async()=>{
+   const field=get(btn.dataset.copy);
+   try{await navigator.clipboard.writeText(field.value);btn.textContent=en?'Copied':'복사됨';get('copyState').textContent=en?'Copied to clipboard.':'복사했어요.';setTimeout(()=>btn.textContent=en?'Copy':'복사',1600)}
+   catch{field.focus();field.select();get('copyState').textContent=en?'Copy the selected text manually.':'선택된 글을 직접 복사해 주세요.'}
+  };
+ }
+})();
+</script></main>
 
 <footer class="f"><div class="c"><div>Operated by Transurfing (트랜서핑) · Contact: <a href="mailto:easycalendar.help@gmail.com">easycalendar.help@gmail.com</a><br>© 2026 Transurfing</div>
 <nav aria-label="Policies"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></div></footer>
