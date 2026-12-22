@@ -31,6 +31,8 @@ details{margin-top:22px;padding-top:20px;border-top:1px solid #ffffff35;color:#d
 summary{cursor:pointer;font-weight:700}
 #digest,output{display:block;overflow-wrap:anywhere;margin:16px 0;color:#abd0ff}
 #verify{max-width:100%}
+.dl ol.steps,.dl ul.facts{margin:14px 0 4px;padding-left:20px;line-height:1.8;color:#dde8ff}.dl details+details{margin-top:6px}
+
 #join{padding-top:65px;padding-bottom:85px}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:30px 0 20px}
 .choices a{display:grid;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--bg2);color:var(--ink)}
@@ -126,12 +128,23 @@ summary{cursor:pointer;font-weight:700}
 <h2>Why hide a calendar?</h2>
 <p>I kept opening a browser and hunting for a tab just to check one appointment. I wanted a calendar as easy to glance at as the one on my wall. So I put one on my desktop.</p></div></section><section id="download"><div class="c"><div class="dl">
 <div class="eyebrow">WINDOWS 10 / 11　·　64-BIT</div><h2>Get started on Windows</h2>
-<p class="sub">EasyCalendar-Windows.exe　·　v2　·　44.2 MB<br>File updated Dec 18, 2026 · Unsigned</p>
-<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/download/v2/EasyCalendar-Windows.exe">Download for Windows ↓</a>
+<p class="sub">v2　·　44.2 MB　·　Free</p>
+<div class="ctas"><a class="btn primary" href="https://github.com/lllisr43/easycalendar-site/releases/download/v2/EasyCalendar-Windows.exe">Free download for Windows ↓</a>
 </div>
-<p class="note">Windows may not recognize the publisher. If you see a warning, stop and check the source before running the file.</p>
-<details><summary>Compare your file with this release</summary>
-<p>Select your file to calculate SHA-256 locally. Nothing is uploaded or executed. A match does not guarantee safety or verify the publisher.</p>
+<details><summary>How to install</summary>
+<ol class="steps">
+<li>If your browser says the file “isn’t commonly downloaded”, choose “…” → “Keep”.</li>
+<li>If “Windows protected your PC” appears on first launch, choose “More info” → “Run anyway”.</li>
+<li>The widget appears at the top right. Sign in with Google to sync your events.</li>
+</ol>
+</details>
+<details><summary>Security details</summary>
+<ul class="facts">
+<li>Code signing: <b>none</b> — so Windows shows the publisher as “Unknown”.</li>
+<li>File: EasyCalendar-Windows.exe (updated Dec 18, 2026)</li>
+<li>Source: the download button on this page (GitHub repository)</li>
+</ul>
+<p>You can check that your file matches this release. Select it to calculate SHA-256 in your browser; nothing is uploaded or executed. A match does not guarantee safety or verify the publisher.</p>
 <code id="digest">946553768628f8260b9de726b476e36495006ea2decf863a3c79a0539c9c6211</code>
 <label>Choose file <input id="verify" type="file" accept=".exe"></label><output aria-live="polite" id="match"></output>
 </details></div><p class="privacy">Easy Calendar has no developer server. Your events are stored only on your devices and in your Google Calendar. <a href="privacy.html">Read the privacy policy</a></p>
