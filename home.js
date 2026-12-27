@@ -19,6 +19,8 @@
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
   function key(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  // 예시 문구의 날짜 — 결과로 보이는 날짜와 항상 같게 (오늘 + n일)
+  function md(n) { var d = addDays(today, n); return (d.getMonth() + 1) + "/" + d.getDate(); }
   var first = new Date(today.getFullYear(), today.getMonth(), 1);
   var start = addDays(first, -first.getDay());
   var rows = Math.ceil((first.getDay() + new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate()) / 7);
@@ -29,9 +31,9 @@
     : [[-12,"11:00","Grooming"],[-6,"16:00","Gym"],[0,"15:00","Team sync"],[0,"19:30","English"],[1,"7:00","Morning run"],[2,null,"Errands"],[3,"14:00","Marketing"],[7,null,"Workout"]];
   // 연동 장면에서 새로 들어오는 일정 (쓴 곳, 며칠 뒤, 시간, 제목, 입력한 문장)
   var RELAY = KO
-    ? [["phone",5,"19:00","보리 산책","7시 보리 산책"],["mac",4,null,"저녁식사","25일 저녁식사"],["pc",9,"15:00","치과","30일 3시 치과"],["ai",10,"19:00","송년회","31일 저녁 7시 송년회 넣어줘"]]
-    : [["phone",5,"19:00","Walk Bori","7pm walk Bori"],["mac",4,null,"Dinner","Dinner on the 25th"],["pc",9,"15:00","Dentist","Dentist 30th 3pm"],["ai",10,"19:00","Year-end party","Add year-end party 31st 7pm"]];
-  var HERO_TYPED = KO ? "30일 3시 치과" : "Dentist 30th 3pm";
+    ? [["phone",5,"19:00","보리 산책","7시 보리 산책"],["mac",4,null,"저녁식사",md(4) + " 저녁식사"],["pc",9,"15:00","치과",md(9) + " 3시 치과"],["ai",10,"19:00","동창 모임",md(10) + " 저녁 7시 동창 모임 넣어줘"]]
+    : [["phone",5,"19:00","Walk Bori","7pm walk Bori"],["mac",4,null,"Dinner","Dinner " + md(4)],["pc",9,"15:00","Dentist","Dentist " + md(9) + " 3pm"],["ai",10,"19:00","Reunion","Add reunion " + md(10) + " 7pm"]];
+  var HERO_TYPED = KO ? md(9) + " 3시 치과" : "Dentist " + md(9) + " 3pm";
   var HERO_EV = [9, "15:00", KO ? "치과" : "Dentist"];
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -136,6 +138,10 @@
   }
   function relayLoop() { showStep((stepIdx + 1) % RELAY.length, true); }
   if (relaySteps.length) {
+    Array.prototype.forEach.call(relaySteps, function (b, i) {
+      var s = b.querySelector("span"), r = RELAY[i];
+      if (s && r && r[0] !== "phone") s.textContent = (r[0] === "ai" ? "" : KO ? "아래 칸에 " : "Bottom bar: ") + "“" + r[4] + "”";
+    });
     Array.prototype.forEach.call(relaySteps, function (b) {
       b.addEventListener("click", function () { auto = false; clearInterval(relayTimer); showStep(+b.getAttribute("data-step"), !reduce); });
     });
